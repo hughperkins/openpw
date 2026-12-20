@@ -137,3 +137,7 @@ No: it doesn't have the '1a' at the end of the generated passwords.  So you will
 your password on each website to switch from one system to the other.
 
 
+# OpenPW v3
+
+The standalone page now includes v3 in its version dropdown. V3 uses a new master password and Argon2id, and generates 16, 20, or 24 characters including a final `!` (24 by default). V1 and v2 remain available for existing passwords. See [V3.md](V3.md) for the exact algorithm and test vectors.
+
