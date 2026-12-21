@@ -1,6 +1,8 @@
 <html>
 <head>
 <meta charset="utf-8" />
+<title>OpenPW</title>
+<link rel="icon" type="image/png" href="openpw_icon.png" />
 <META HTTP-EQUIV="Pragma" CONTENT="no-cache">
 <META HTTP-EQUIV="Expires" CONTENT="-1">
 <script src="vendor/argon2.umd.min.js"></script>
@@ -168,6 +170,10 @@ function updateVersionControls() {
     document.getElementById("debug").textContent = "";
 }
 
+function resetV3Length() {
+    document.getElementById("v3length").value = "24";
+}
+
 async function go() {
     var confirmdiv = document.getElementById("confirmdiv");
     if( confirmdiv.style.display != "none" ) {
@@ -254,8 +260,9 @@ async function go() {
 </script>
 </head>
 <body>
+<img src="openpw_icon.png" alt="OpenPW" width="48" height="48" /><br />
 <form  onsubmit="go();;return false;">
-Domain: <input type="text" id="domain" /><br />
+Domain: <input type="text" id="domain" oninput="resetV3Length()" /><br />
 Master password: <input type="password" id="master"/><br />
 <input type="button" id=btn_confirm onclick="toggleconfirm();" value="Add confirm"/>
 <span id="confirmdiv" style="display: none;">Confirm: <input type="password" id="txt_confirm"/></span><br />
